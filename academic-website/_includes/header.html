@@ -6,7 +6,8 @@
             <ul>
                 {% assign nav_pages = site.pages | where_exp: 'p', 'p.nav_order' | sort: 'nav_order' %}
                 {% for p in nav_pages %}
-                <li><a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.nav_title | default: p.title | escape }}</a></li>
+                {% assign nav_label = p.nav_title | default: p.title | escape %}
+                <li><a href="{{ p.url | relative_url }}" data-label="{{ nav_label }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ nav_label }}</a></li>
                 {% endfor %}
             </ul>
         </nav>
